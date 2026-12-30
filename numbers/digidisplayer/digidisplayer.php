@@ -31,6 +31,7 @@
 ####
 
 
+if (!class_exists('DigiDisplayer', false)) {
 class DigiDisplayer {
 
 	/* path to digit strip image directory*/
@@ -278,4 +279,4 @@ Use Frame Maker class to generate border
 }
 
 
-?>
+} // MAS coexistence guard

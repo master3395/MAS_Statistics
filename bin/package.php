@@ -24,7 +24,10 @@ function mas_pkg_skip($rel)
     if ($rel === '' || $rel === '.') {
         return false;
     }
-    if (preg_match('#(^|/)(Test|to-do|\.git|backups)(/|$)#', $rel)) {
+    if (preg_match('#(^|/)(Test|to-do|\.git|\.github|backups)(/|$)#', $rel)) {
+        return true;
+    }
+    if (in_array($base, array('config.php', '.env', '.env.local', 'credentials.json'), true)) {
         return true;
     }
     if (preg_match('/\.(mmdb|dat|log|bak)$/i', $base)) {

@@ -64,7 +64,12 @@ trait MAS_Statistics_Trait_01
   }
 
   function GetHelp($lang='en_US') {
-    return $this->lang("help");
+    require_once MAS_STATISTICS_ROOT . '/lib/class.mas_statistics_docs.php';
+    return MAS_Statistics_Docs::fetchHelp($this);
+  }
+
+  function GetMinimumPHPVersion() {
+    return '7.4.0';
   }
 
   function VisibleToAdminUser() {
@@ -99,13 +104,11 @@ trait MAS_Statistics_Trait_01
   }
 
   /**
-   * Module Manager local About: prepend declared PHP range + live version (see also changelog).
-   * Do not call _loadMiscMethods() here: it is private on CMSModule; use parent::GetAbout() instead.
+   * Module Manager About: tabbed like other MAS modules, with CMSMS core fallback.
    */
   function GetAbout() {
-    $php = htmlspecialchars(PHP_VERSION, ENT_QUOTES, 'UTF-8');
-    $intro = sprintf($this->Lang('about_php_intro'), $php);
-    return $intro . parent::GetAbout();
+    require_once MAS_STATISTICS_ROOT . '/lib/class.mas_statistics_docs.php';
+    return MAS_Statistics_Docs::fetchAbout($this);
   }
 
   function InstallPostMessage() {

@@ -6,6 +6,7 @@ if (!defined('CMS_VERSION')) {
   exit('Direct access not allowed');
 }
 
+if (!class_exists('StatisticsWidgetRenderer', false)) {
 class StatisticsWidgetRenderer {
 
   private static $assetsEmitted = false;
@@ -187,3 +188,4 @@ class StatisticsWidgetRenderer {
     return $out . self::renderWidgetTemplate($mod, $tpl);
   }
 }
+} // MAS coexistence guard

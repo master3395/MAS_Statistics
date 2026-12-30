@@ -12,6 +12,7 @@ if (!defined('CMS_VERSION')) {
     exit('Direct access not allowed');
 }
 
+if (!class_exists('StatisticsChartDisplay', false)) {
 class StatisticsChartDisplay
 {
     private $parent;
@@ -110,4 +111,4 @@ class StatisticsChartDisplay
         return $html;
     }
 }
-
+} // MAS coexistence guard

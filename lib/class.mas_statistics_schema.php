@@ -39,7 +39,7 @@ class MAS_Statistics_Schema
         try {
             $rows = $db->GetArray(
                 'SELECT sitepref_name, sitepref_value FROM ' . $pre . 'siteprefs WHERE sitepref_name LIKE ?',
-                array('Statistics_%')
+                array('Statistics_mapi_pref_%')
             );
         } catch (Exception $e) {
             error_log('[MAS_Statistics] preference copy query failed');
@@ -53,11 +53,12 @@ class MAS_Statistics_Schema
                 continue;
             }
             $name = (string) $row['sitepref_name'];
-            if (strpos($name, 'Statistics_') !== 0) {
+            $legacyPrefix = 'Statistics_mapi_pref_';
+            if (strpos($name, $legacyPrefix) !== 0) {
                 continue;
             }
-            $short = substr($name, strlen('Statistics_'));
-            if ($short === '') {
+            $short = substr($name, strlen($legacyPrefix));
+            if ($short === '' || strpos($short, 'mapi_pref_') === 0) {
                 continue;
             }
             $current = $mod->GetPreference($short, null);

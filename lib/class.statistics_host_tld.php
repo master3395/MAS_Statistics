@@ -8,6 +8,7 @@ require_once dirname(__FILE__) . '/class.statistics_country_display.php';
 /**
  * Visitor host TLD (reverse DNS superdomain), stored separately from GeoIP countries.
  */
+if (!class_exists('StatisticsHostTld', false)) {
 class StatisticsHostTld
 {
     const COUNTER_NAME = 'count_visitor_host_tld';
@@ -83,3 +84,4 @@ class StatisticsHostTld
         return array('ok' => true, 'inserted' => $inserted, 'updated' => $updated, 'error' => '');
     }
 }
+} // MAS coexistence guard

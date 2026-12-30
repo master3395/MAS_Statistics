@@ -12,6 +12,7 @@ if (!defined('CMS_VERSION')) {
     exit('Direct access not allowed');
 }
 
+if (!class_exists('StatisticsCSVExporter', false)) {
 class StatisticsCSVExporter
 {
     private $parent;
@@ -298,4 +299,4 @@ class StatisticsCSVExporter
         return ob_get_clean();
     }
 }
-
+} // MAS coexistence guard

@@ -9,6 +9,7 @@ if (!defined('CMS_VERSION')) {
     exit('Direct access not allowed');
 }
 
+if (!class_exists('StatisticsNewsAnalytics', false)) {
 class StatisticsNewsAnalytics
 {
     /** @var Statistics */
@@ -412,3 +413,4 @@ class StatisticsNewsAnalytics
         return $root . '/news/' . (int) $articleId;
     }
 }
+} // MAS coexistence guard

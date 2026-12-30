@@ -32,6 +32,10 @@ geoip/*.dat
 logs/*.log
 tmp/*.log
 
+# Local-only folders: keep on disk, do not publish to GitHub
+Test/
+to-do/
+
 # Test output, local backups, and release staging
 Test/output/
 Test/*.log

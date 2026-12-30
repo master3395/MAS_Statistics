@@ -1,40 +1,116 @@
 <?php
 /**
- * List active pages whose layout chain lacks {MAS_Statistics} or {Statistics}.
- * Run from CMSMS root context after copying, or from this module path with CMS bootstrap.
+ * Report CMS pages and whether their layout inherits {MAS_Statistics} or {Statistics}.
+ *
+ * Run from the CMSMS root, or from the module admin folder:
+ *   php modules/MAS_Statistics/admin/audit-statistics-coverage.php
  */
-if (!isset($_SERVER['HTTP_HOST'])) {
-    // CLI is allowed.
+define('CMS_INSTALL', true);
+
+$bootstrap = '';
+$cmsRoot = '';
+$dir = __DIR__;
+for ($i = 0; $i < 8; $i++) {
+    $libInclude = $dir . DIRECTORY_SEPARATOR . 'lib' . DIRECTORY_SEPARATOR . 'include.php';
+    if (is_file($libInclude)) {
+        $cmsRoot = $dir;
+        $bootstrap = $libInclude;
+        break;
+    }
+    $parent = dirname($dir);
+    if ($parent === $dir) {
+        break;
+    }
+    $dir = $parent;
 }
-$root = dirname(__DIR__, 3);
-if (!is_file($root . '/include.php')) {
-    $root = dirname(__DIR__, 2);
-}
-if (!is_file($root . '/include.php')) {
-    fwrite(STDERR, "CMS Made Simple include.php not found\n");
+if ($bootstrap === '' || !is_file($bootstrap) || $cmsRoot === '') {
+    fwrite(STDERR, "CMS Made Simple bootstrap not found\n");
     exit(1);
 }
-require_once $root . '/include.php';
+if (!@chdir($cmsRoot)) {
+    fwrite(STDERR, "Cannot enter CMS Made Simple root\n");
+    exit(1);
+}
+require_once $bootstrap;
 
 try {
-    $db = cmsms()->GetDb();
-    $pre = cms_db_prefix();
-    $pages = $db->GetArray('SELECT content_id, content_alias, template_id FROM ' . $pre . 'content WHERE active=1');
+    $db = CmsApp::get_instance()->GetDb();
+    $prefix = CMS_DB_PREFIX;
+
+    function nt_layout_has_statistics($db, $prefix, $templateId, &$cache, $depth = 0)
+    {
+        if ($depth > 12 || $templateId < 1) {
+            return false;
+        }
+        if (isset($cache[$templateId])) {
+            return $cache[$templateId];
+        }
+        $row = $db->GetRow(
+            'SELECT id, name, content FROM ' . $prefix . 'layout_templates WHERE id = ?',
+            array((int) $templateId)
+        );
+        if (!is_array($row)) {
+            $cache[$templateId] = false;
+            return false;
+        }
+        $content = (string) (isset($row['content']) ? $row['content'] : '');
+        if (stripos($content, '{MAS_Statistics}') !== false || stripos($content, '{Statistics}') !== false) {
+            $cache[$templateId] = true;
+            return true;
+        }
+        if (preg_match("/\{extends\s+file=['\"]cms_template:([^'\"]+)['\"]/i", $content, $m)) {
+            $parentName = trim($m[1]);
+            $parentId = (int) $db->GetOne(
+                'SELECT id FROM ' . $prefix . 'layout_templates WHERE name = ?',
+                array($parentName)
+            );
+            $cache[$templateId] = nt_layout_has_statistics($db, $prefix, $parentId, $cache, $depth + 1);
+            return $cache[$templateId];
+        }
+        $cache[$templateId] = false;
+        return false;
+    }
+
+    $cache = array();
+    $pages = $db->GetArray(
+        'SELECT content_id, content_alias, template_id, active FROM ' . $prefix . 'content ORDER BY content_alias'
+    );
     if (!is_array($pages)) {
         $pages = array();
     }
-    $missing = 0;
-    foreach ($pages as $page) {
-        $tid = isset($page['template_id']) ? (int) $page['template_id'] : 0;
-        $tpl = $db->GetOne('SELECT content FROM ' . $pre . 'templates WHERE id=?', array($tid));
-        $hay = (string) $tpl;
-        $ok = (strpos($hay, '{MAS_Statistics}') !== false) || (strpos($hay, '{Statistics}') !== false);
-        if (!$ok) {
-            $missing++;
-            echo (isset($page['content_alias']) ? $page['content_alias'] : $page['content_id']) . "\n";
+
+    $missing = array();
+    $ok = 0;
+    foreach ($pages as $p) {
+        if ((int) (isset($p['active']) ? $p['active'] : 0) !== 1) {
+            continue;
+        }
+        $tid = (int) $p['template_id'];
+        if (nt_layout_has_statistics($db, $prefix, $tid, $cache)) {
+            $ok++;
+        } else {
+            $tname = $db->GetOne('SELECT name FROM ' . $prefix . 'layout_templates WHERE id = ?', array($tid));
+            $missing[] = $p['content_alias'] . ' (template: ' . ($tname ? $tname : $tid) . ')';
         }
     }
-    echo "Missing tag count: $missing\n";
+
+    echo "Active pages with statistics tracking (via layout chain): {$ok}\n";
+    echo 'Active pages MISSING statistics tag: ' . count($missing) . "\n";
+    foreach ($missing as $line) {
+        echo "  - {$line}\n";
+    }
+
+    $countUrl = $db->GetOne(
+        "SELECT sitepref_value FROM {$prefix}siteprefs WHERE sitepref_name = ?",
+        array('MAS_Statistics_mapi_pref_counturlaccess')
+    );
+    if ($countUrl === false || $countUrl === null || $countUrl === '') {
+        $countUrl = $db->GetOne(
+            "SELECT sitepref_value FROM {$prefix}siteprefs WHERE sitepref_name = ?",
+            array('Statistics_mapi_pref_counturlaccess')
+        );
+    }
+    echo "\ncounturlaccess preference: " . ($countUrl === '1' ? 'ON' : 'OFF (enable for per-URL article paths)') . "\n";
     exit(0);
 } catch (Exception $e) {
     error_log('[MAS_Statistics] coverage audit failed');

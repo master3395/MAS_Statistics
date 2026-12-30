@@ -12,6 +12,7 @@ if (!defined('CMS_VERSION')) {
     exit('Direct access not allowed');
 }
 
+if (!class_exists('StatisticsVisitorJourney', false)) {
 class StatisticsVisitorJourney
 {
     private $parent;
@@ -29,9 +30,27 @@ class StatisticsVisitorJourney
     public function getCommonPageFlows($limit = 20)
     {
         $limit = max(1, min(100, intval($limit)));
-        $sql = "SELECT visitorid, pageid, accesstime FROM " . cms_db_prefix() . "module_stat_visitortrack
-                ORDER BY visitorid ASC, accesstime ASC LIMIT 20000";
-        $rows = $this->db->GetArray($sql);
+        $track = cms_db_prefix() . 'module_stat_visitortrack';
+        // Sample recent multi-page visitors. Ordering the oldest 20k track rows
+        // only returned historical one-page visits on long-lived sites.
+        $sql = "SELECT t.visitorid, t.pageid, t.accesstime
+                FROM $track t
+                INNER JOIN (
+                    SELECT visitorid
+                    FROM $track
+                    GROUP BY visitorid
+                    HAVING COUNT(*) > 1
+                    ORDER BY MAX(accesstime) DESC
+                    LIMIT 250
+                ) recent ON recent.visitorid = t.visitorid
+                ORDER BY t.visitorid ASC, t.accesstime ASC
+                LIMIT 20000";
+        try {
+            $rows = $this->db->GetArray($sql);
+        } catch (Exception $e) {
+            error_log('[MAS_Statistics] visitor journey query failed');
+            return array();
+        }
         if (!is_array($rows) || count($rows) === 0) {
             return array();
         }
@@ -267,4 +286,4 @@ class StatisticsVisitorJourney
         return $distribution;
     }
 }
-
+} // MAS coexistence guard

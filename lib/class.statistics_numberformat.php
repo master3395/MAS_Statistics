@@ -6,6 +6,7 @@ if (!defined('CMS_VERSION')) {
 /**
  * Norwegian-style grouping and compact scale labels for statistics emails.
  */
+if (!class_exists('statistics_numberformat', false)) {
 class statistics_numberformat {
 
   /**
@@ -83,3 +84,4 @@ class statistics_numberformat {
     );
   }
 }
+} // MAS coexistence guard

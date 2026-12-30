@@ -12,6 +12,7 @@ if (!defined('CMS_VERSION')) {
     exit('Direct access not allowed');
 }
 
+if (!class_exists('StatisticsBounceAnalytics', false)) {
 class StatisticsBounceAnalytics
 {
     private $parent;
@@ -230,4 +231,4 @@ class StatisticsBounceAnalytics
         $this->parent->IncrementValue('count_day_bounces', $today);
     }
 }
-
+} // MAS coexistence guard

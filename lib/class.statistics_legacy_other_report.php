@@ -3,6 +3,7 @@
 /**
  * Estimate what "Other" traffic may be by sampling web server access logs.
  */
+if (!class_exists('StatisticsLegacyOtherReport', false)) {
 class StatisticsLegacyOtherReport
 {
   const DEFAULT_MAX_LINES = 30000;
@@ -252,3 +253,4 @@ class StatisticsLegacyOtherReport
     );
   }
 }
+} // MAS coexistence guard

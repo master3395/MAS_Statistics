@@ -62,6 +62,15 @@ Installing beside the previous Statistics module reuses `cms_module_stat_*` tabl
 - DB-IP Lite
 - CMS Made Simple
 
+## Community
+
+- [Code of conduct](CODE_OF_CONDUCT.md)
+- [Contributing](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
+- Support: [https://newstargeted.com](https://newstargeted.com) and `info@newstargeted.com`
+
 ## License
 
-GNU General Public License version 2 or later.
+This repository is distributed under the GNU General Public License version 3. See [LICENSE](LICENSE).
+
+Original Statistics module files keep their existing GPL notices: GNU General Public License version 2 or later. Original author: Morten Poulsen. See also [doc/LICENSE](doc/LICENSE).

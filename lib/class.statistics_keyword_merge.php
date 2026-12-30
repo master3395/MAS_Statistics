@@ -6,6 +6,7 @@ if (!defined('CMS_VERSION')) {
 /**
  * Merge corrupted search-keyword counters (empty seckey mass-increment bug).
  */
+if (!class_exists('StatisticsKeywordMerge', false)) {
 class StatisticsKeywordMerge
 {
     const CANONICAL_NO_KEYWORD_SECKEY = '__stat_no_keyword__';
@@ -156,3 +157,4 @@ class StatisticsKeywordMerge
         }
     }
 }
+} // MAS coexistence guard

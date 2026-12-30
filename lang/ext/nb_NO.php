@@ -341,33 +341,26 @@ $lang['help_widget_animate'] = '1 = kort tell-opp-animasjon for numeriske verdie
 $lang['help_widget_max'] = 'For style progress: positivt heltall som maksimum for s&oslash;ylebredden (prosent = verdi/max, begrenset til 100).';
 $lang['help_what'] = 'Mulige verdier: day|week|month|total|pageviews|thispageviews|thisurlviews|online|active|toppages|lastreset|visitorip|visitorcountry|visitorcountrycode - velger hvilken statistic som returneres (se modulhjelp).';
 $lang['help_howmany'] = 'Spesifiserer hvor mange poster som skal vises. Men har kun virkning n&aring;r &#039;what&#039; er satt til &#039;toppages&#039; ';
-$lang['help'] = '		<h3>What does this do?</h3>
-		<p>This modules gathers various statistical information about your visitors. Please do not hesitate to contact me with suggestions concerning
-		what information to gather.</p>
-		<h3>How do I use it?</h3>
-		<p>Insert the tag below into your page or template.</p>
-		<p>Tag to insert:</p>
-		<p><code>{Statistics <i>params</i>}</code> for params, see below</p>
-		<p><strong>Please note!</strong> In order for the module to work correctly, a {Statistics}-tag must be somewhere inserted in every page
-		or in the template used, even of you don&#039;t want it to show anything. Some way of doing this automatically may be implemented in the future. 
-		</p>
-		<p>&#039;what&#039;-values:<br/>
-    &nbsp;&nbsp;day : show the hits so far today
-		&nbsp;&nbsp;week : show the hits so far this week<br/>
-		&nbsp;&nbsp;month : show the hits so far this month<br/>		
-		&nbsp;&nbsp;total : show the total unique hits on this site<br/>
-		&nbsp;&nbsp;pageviews : show the total number of page-viewings on this site<br/>
-    &nbsp;&nbsp;thispageviews : show the number of page-viewings of the current page (based on page-alias)<br/>
-    &nbsp;&nbsp;thisurlviews : show the number of page-viewings of the current precise URL (takes modules and their parameters into account)<br/>
-		&nbsp;&nbsp;online : show the number of currently online visitors on the site. This refers to the set time limit for online status.<br/>
-		&nbsp;&nbsp;active : show the number of currently active visitors on the site. This refers to the set time limit for activity.<br/>
-		&nbsp;&nbsp;toppages : show the X pages with the most hits linking to the corresponding pages. X defaults to 5 and can be set with the &#039;howmany&#039; parameter<br/>
-		&nbsp;&nbsp;lastreset : show the time and date of last reset of stat data (dateformat set in admin settings)<br/>
-    &nbsp;&nbsp;visitorip : show the IP of the current visitor<br/>
-    &nbsp;&nbsp;visitorcountry : show the country of the current visitor<br/>
-    &nbsp;&nbsp;visitorcountrycode : show the 2-letter countrycode of the current visitor<br/>
-		</p>
-		<p><strong>Parameteren how (synlig utdata):</strong> Standard er dont - da vises ingenting i HTML selv om what er satt. Bruk <code>how=&quot;text&quot;</code> eller <code>how=&quot;txt&quot;</code> for &aring; vise tall/tekst, f.eks. <code>{Statistics what=&quot;online&quot; how=&quot;text&quot;}</code>. Uendret <code>{Statistics}</code> p&aring; mal er korrekt for kun sporing.</p>';
+$lang['help_general'] = 'Generelt';
+$lang['help_configuration'] = 'Konfigurasjon';
+$lang['help_geoip'] = 'GeoIP';
+$lang['help_analytics'] = 'Analyse';
+$lang['help_troubleshooting'] = 'Feilsoking';
+$lang['about_tab_module'] = 'Modul';
+$lang['about_tab_compat'] = 'Kompatibilitet';
+$lang['about_tab_summary'] = 'Sammendrag';
+$lang['about_tab_changelog'] = 'Endringslogg';
+$lang['about_label_name'] = 'Navn';
+$lang['about_label_version'] = 'Versjon';
+$lang['about_label_author'] = 'Forfatter';
+$lang['about_label_email'] = 'E-post';
+$lang['about_label_license'] = 'Lisens';
+$lang['about_license_value'] = 'GPL v2 eller nyere';
+$lang['about_min_cms'] = 'Minimum CMS Made Simple';
+$lang['about_min_php'] = 'Minimum PHP';
+$lang['about_php_range_label'] = 'St&oslash;ttet PHP';
+$lang['about_php_live_label'] = 'Denne serveren kj&oslash;rer PHP';
+$lang['help'] = '&Aring;pne Hjelp i Module Manager for fanebasert dokumentasjon (Generelt, Konfigurasjon, GeoIP, Analyse, Feilsoking). Plasser {MAS_Statistics} p&aring; frontend-maler for &aring; registrere bes&oslash;k. Standard how=&quot;dont&quot; sporer uten &aring; skrive ut noe. Synlig utdata bruker how=&quot;text&quot;, how=&quot;gfx&quot; eller how=&quot;widget&quot;. Rettigheter: View Statistics og Administrate Statistics.';
 $lang['donationstab'] = 'Donasjoner';
 $lang['hidedonationssubmit'] = 'Skjul donasjonsfanen';
 $lang['donationstext'] = 'En masse tid og arbeid har blitt lagt i &aring; utvikle denne modulen.

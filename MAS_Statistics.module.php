@@ -40,6 +40,8 @@ require_once dirname(__FILE__) . '/lib/class.statistics_robot_display.php';
 require_once dirname(__FILE__) . '/lib/class.statistics_visitor.php';
 require_once dirname(__FILE__) . '/lib/class.mas_statistics_utf8.php';
 require_once dirname(__FILE__) . '/lib/class.mas_statistics_geoip.php';
+require_once dirname(__FILE__) . '/lib/mas_common_loader.php';
+require_once dirname(__FILE__) . '/lib/class.mas_statistics_docs.php';
 
 require_once dirname(__FILE__) . '/lib/trait.mas_statistics_01.php';
 require_once dirname(__FILE__) . '/lib/trait.mas_statistics_02.php';

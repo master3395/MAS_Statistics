@@ -6,6 +6,7 @@ if (!defined('CMS_VERSION')) {
 /**
  * Distinguish real GeoIP countries from legacy superdomain TLD buckets in count_country.
  */
+if (!class_exists('StatisticsCountryDisplay', false)) {
 class StatisticsCountryDisplay
 {
     /**
@@ -55,3 +56,4 @@ class StatisticsCountryDisplay
         );
     }
 }
+} // MAS coexistence guard

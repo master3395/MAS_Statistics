@@ -28,6 +28,7 @@ function mas_cli_help()
     echo "  php bin/mas-statistics.php run <module> [args]\n";
     echo "  php bin/mas-statistics.php version\n";
     echo "  php bin/mas-statistics.php test\n";
+    echo "  php bin/mas-statistics.php ci\n";
     echo "  php bin/mas-statistics.php package\n";
 }
 
@@ -49,13 +50,15 @@ try {
         exit(0);
     }
     if ($cmd === 'list') {
-        echo "package\ntest\nversion\n";
+        echo "package\ntest\nci\nversion\n";
         exit(0);
     }
-    if ($cmd === 'test' || ($cmd === 'run' && isset($argv[2]) && $argv[2] === 'test')) {
-        $script = $root . DIRECTORY_SEPARATOR . 'Test' . DIRECTORY_SEPARATOR . 'run_checks.php';
+    if ($cmd === 'ci' || $cmd === 'test' || ($cmd === 'run' && isset($argv[2]) && ($argv[2] === 'test' || $argv[2] === 'ci'))) {
+        $local = $root . DIRECTORY_SEPARATOR . 'Test' . DIRECTORY_SEPARATOR . 'run_checks.php';
+        $tracked = $root . DIRECTORY_SEPARATOR . 'bin' . DIRECTORY_SEPARATOR . 'ci_checks.php';
+        $script = ($cmd !== 'ci' && is_file($local)) ? $local : $tracked;
         if (!is_file($script)) {
-            mas_cli_log('Missing Test/run_checks.php');
+            mas_cli_log('Missing offline check script');
             exit(1);
         }
         passthru(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg($script), $code);

@@ -3,6 +3,7 @@
 /**
  * Re-allocate legacy "Other" browser/OS counts using full access-log classification.
  */
+if (!class_exists('StatisticsRebucket', false)) {
 class StatisticsRebucket
 {
   /**
@@ -242,3 +243,4 @@ class StatisticsRebucket
     return $file;
   }
 }
+} // MAS coexistence guard

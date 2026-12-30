@@ -12,6 +12,7 @@ if (!defined('CMS_VERSION')) {
     exit('Direct access not allowed');
 }
 
+if (!class_exists('StatisticsVisitorTracking', false)) {
 class StatisticsVisitorTracking
 {
     private $parent;
@@ -111,4 +112,4 @@ class StatisticsVisitorTracking
         return $result;
     }
 }
-
+} // MAS coexistence guard

@@ -4,6 +4,7 @@
  * Extra user-agent classification for Statistics (bots, monitors, API clients).
  * Used by BrowserSniffer before falling back to "Other".
  */
+if (!class_exists('StatisticsUserAgent', false)) {
 class StatisticsUserAgent
 {
   /**
@@ -190,3 +191,4 @@ class StatisticsUserAgent
     return null;
   }
 }
+} // MAS coexistence guard

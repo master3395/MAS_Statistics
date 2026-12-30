@@ -17,6 +17,7 @@
 *    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 *    GNU General Public License for more details.
 */
+if (!class_exists('search_keywords', false)) {
 class search_keywords
 {
     /**
@@ -156,4 +157,4 @@ class search_keywords
     }
 }
 
-?>
+} // MAS coexistence guard

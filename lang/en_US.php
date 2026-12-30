@@ -1,4 +1,12 @@
 <?php
+$masStatLangLoader = dirname(__FILE__) . '/../lib/mas_common_loader.php';
+if (is_readable($masStatLangLoader)) {
+    require_once $masStatLangLoader;
+    if (function_exists('mas_require_mas_lang_defaults')) {
+        mas_require_mas_lang_defaults();
+    }
+}
+unset($masStatLangLoader);
 $lang['second']="second";
 $lang['Second']="Second";
 $lang['seconds']="seconds";
@@ -464,89 +472,131 @@ $lang['geoip_download_write'] = 'The downloaded GeoIP database could not be writ
 $lang['geoip_download_phar'] = 'PHP Phar is required to unpack the MaxMind archive.';
 $lang['geoip_download_nommdb'] = 'The downloaded archive did not contain an MMDB file.';
 
-$lang['help']=<<<EOF
-<style>
-.stat-help { max-width: 100%; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
-.stat-help h3 { color: #333; margin-top: 1.5em; margin-bottom: 0.5em; font-size: 1.25em; font-weight: 600; }
-.stat-help h3:first-child { margin-top: 0; }
-.stat-help p { margin: 0.75em 0; line-height: 1.6; color: #555; }
-.stat-help code { background: #f5f5f5; padding: 2px 6px; border-radius: 3px; font-family: "Courier New", monospace; font-size: 0.9em; border: 1px solid #ddd; display: inline-block; word-break: break-word; }
-.stat-help strong { color: #d32f2f; font-weight: 600; }
-.stat-help ul { margin: 0.75em 0; padding-left: 1.5em; }
-.stat-help li { margin: 0.5em 0; line-height: 1.6; color: #555; }
-.stat-help .param-name { font-weight: 600; color: #1976d2; font-family: "Courier New", monospace; }
-.stat-help .param-desc { margin-left: 0.5em; }
-@media (max-width: 768px) {
-	.stat-help { font-size: 0.95em; }
-	.stat-help h3 { font-size: 1.15em; }
-	.stat-help code { font-size: 0.85em; padding: 1px 4px; }
-	.stat-help ul { padding-left: 1.25em; }
-}
-</style>
-<div class="stat-help">
-<h3>What does this do?</h3>
-<p>This module gathers various statistical information about your visitors, including page views, visitor locations, browsers, operating systems, and more. The module provides comprehensive analytics to help you understand your website's traffic patterns.</p>
-
-<h3>How do I use it?</h3>
-<p>Insert the MAS Statistics tag into your page or template where you want the statistics to be displayed.</p>
-
-<p><strong>Basic Tag:</strong></p>
-<p><code>{MAS_Statistics}</code></p>
-
-<p><strong>With parameters (visible total hits):</strong></p>
-<p><code>{MAS_Statistics what="total" how="text"}</code></p>
-
-<p><strong>Invisible tracking-only tag (recommended on every layout):</strong></p>
-<p><code>{MAS_Statistics}</code> or <code>{MAS_Statistics how="dont"}</code>: records page views and visitor data but prints nothing in the HTML.</p>
-
-<p><strong>Important:</strong> For the module to work correctly, a <code>{MAS_Statistics}</code> tag must execute on each page (often in your main template), even when you do not want visible output. Use the default <code>how="dont"</code> for that.</p>
-
-<h3>The <code>how</code> parameter (visible output)</h3>
-<p>Default is <code>dont</code>: statistics are updated but <strong>nothing is printed</strong>. The <code>what</code> parameter alone does not create visible output.</p>
-<ul>
-<li><span class="param-name">how="text"</span><span class="param-desc"> or <code>how="txt"</code>: output the value as plain text (numbers, dates, or HTML from <code>toppages</code> as provided by the module).</span></li>
-<li><span class="param-name">how="gfx"</span><span class="param-desc">: digit-style graphical counter when enabled under Visuals (digidisplayer).</span></li>
-<li><span class="param-name">how="widget"</span><span class="param-desc">: themed HTML block: use <code>style="card"</code> (or badge, pill, statrow, progress, donut, hbar, plain, toplist) and optional <code>label</code>, <code>theme="light|dark"</code>, <code>animate="1"</code>, <code>max="1000"</code> for progress, donut, and bar charts. Loading <code>modules/MAS_Statistics/assets/css/statistics-widgets.css</code> once per page.</span></li>
-<li><span class="param-name">how="dont"</span><span class="param-desc">: no output (default).</span></li>
-</ul>
-
-<h3>Available Parameters</h3>
-<p>The following 'what' values can be used to display different statistics:</p>
-
-<ul>
-<li><span class="param-name">day</span><span class="param-desc">- Show the hits so far today</span></li>
-<li><span class="param-name">week</span><span class="param-desc">- Show the hits so far this week</span></li>
-<li><span class="param-name">month</span><span class="param-desc">- Show the hits so far this month</span></li>
-<li><span class="param-name">total</span><span class="param-desc">- Show the total unique hits on this site</span></li>
-<li><span class="param-name">pageviews</span><span class="param-desc">- Show the total number of page-viewings on this site</span></li>
-<li><span class="param-name">thispageviews</span><span class="param-desc">- Show the number of page-viewings of the current page (based on page-alias)</span></li>
-<li><span class="param-name">thisurlviews</span><span class="param-desc">- Show the number of page-viewings of the current precise URL (includes modules and their parameters)</span></li>
-<li><span class="param-name">online</span><span class="param-desc">- Show the number of currently online visitors (based on the set time limit for online status)</span></li>
-<li><span class="param-name">active</span><span class="param-desc">- Show the number of currently active visitors (based on the set time limit for activity)</span></li>
-<li><span class="param-name">toppages</span><span class="param-desc">- Show the X pages with the most hits, linking to the corresponding pages. X defaults to 5 and can be set with the 'howmany' parameter</span></li>
-<li><span class="param-name">lastreset</span><span class="param-desc">- Show the time and date of last reset of stat data (date format set in admin settings)</span></li>
-<li><span class="param-name">visitorip</span><span class="param-desc">- Show the IP address of the current visitor</span></li>
-<li><span class="param-name">visitorcountry</span><span class="param-desc">- Show the country of the current visitor</span></li>
-<li><span class="param-name">visitorcountrycode</span><span class="param-desc">- Show the 2-letter country code of the current visitor</span></li>
-</ul>
-
-<h3>Examples</h3>
-<p><code>{MAS_Statistics what="total" how="text"}</code>: display total unique hits as plain text.</p>
-<p><code>{MAS_Statistics what="online" how="text"}</code>: display current &ldquo;online&rdquo; visitor count (per your online time limit in Limits).</p>
-<p><code>{MAS_Statistics what="active" how="text"}</code>: display currently active visitors (per activity limit).</p>
-<p><code>{MAS_Statistics what="toppages" how="text" howmany="10"}</code>: display top 10 pages (HTML list from module template).</p>
-<p><code>{MAS_Statistics what="online" how="widget" style="card" label="Online now" animate="1"}</code>: card-style visitor count with optional count-up.</p>
-<p><code>{MAS_Statistics what="online" how="widget" style="donut" label="Online" max="50" animate="1"}</code>: donut ring (CSS <code>conic-gradient</code>) vs. <code>max</code> (omit <code>max</code> to use scale 100).</p>
-<p><code>{MAS_Statistics what="total" how="widget" style="hbar" max="10000" label="Hits"}</code>: horizontal bar chart vs. <code>max</code>.</p>
-<p><code>{MAS_Statistics what="total" how="widget" style="progress" max="10000" label="Hits"}</code>: progress bar vs. <code>max</code>.</p>
-<p><code>{MAS_Statistics what="toppages" how="widget" style="toplist" label="Popular pages" howmany="5"}</code>: wrapped top pages list (same data as text mode).</p>
-<p><code>{MAS_Statistics what="pageviews" how="text"}</code>: display total page views.</p>
-
-<h3>Widget tips</h3>
-<p>The <code>donut</code> style uses a <strong>CSS ring</strong> (not SVG). Some site filters strip <code>&lt;svg&gt;</code> from page content and would leave only plain text; CSS avoids that. The tag adds <code>statistics-widgets.css</code> once per page so layout and colours apply.</p>
-<p><strong>Other compact or &ldquo;fancy&rdquo; styles:</strong> <code>badge</code> and <code>pill</code> for small highlights; <code>card</code> for a panel; <code>statrow</code> for label + value in one line; <code>hbar</code> and <code>progress</code> for bar visuals; <code>toplist</code> with <code>what="toppages"</code> for popular pages. Use <code>theme="dark"</code> on dark page backgrounds. <code>how="gfx"</code> uses the digit-style counter from module Visuals when enabled.</p>
-</div>
-EOF;
+$lang['help'] = 'Open Help in the Module Manager for tabbed documentation (General, Configuration, GeoIP, Analytics, Troubleshooting). Place {MAS_Statistics} on frontend templates to record visits. Default how="dont" tracks without printing. Visible output uses how="text", how="gfx", or how="widget". Permissions: View Statistics and Administrate Statistics.';
+$lang['help_general'] = 'General';
+$lang['help_configuration'] = 'Configuration';
+$lang['help_geoip'] = 'GeoIP';
+$lang['help_analytics'] = 'Analytics';
+$lang['help_troubleshooting'] = 'Troubleshooting';
+$lang['help_overview_heading'] = 'Overview';
+$lang['help_overview_body'] = 'MAS Statistics gathers visitor statistics for CMS Made Simple: page views, locations, browsers, operating systems, referrers, and more. Original Statistics author: Morten Poulsen. This fork keeps that credit and uses the {MAS_Statistics} frontend tag.';
+$lang['help_quickstart_heading'] = 'Quick start';
+$lang['help_quickstart_1'] = 'Install or upgrade MAS_Statistics from Extensions. Existing cms_module_stat_* history is kept.';
+$lang['help_quickstart_2'] = 'Place {MAS_Statistics} on every frontend layout so tracking runs even when nothing is printed.';
+$lang['help_quickstart_3'] = 'Grant View Statistics to staff who only need reports, and Administrate Statistics to staff who may change settings or reset data.';
+$lang['help_quickstart_4'] = 'Open MAS Statistics in the admin to review reports, limits, filters, GeoIP, and export.';
+$lang['help_quickstart_5'] = 'If country or city data is required, install a supported GeoIP database under geoip/ (see the GeoIP tab).';
+$lang['help_frontend_tags_heading'] = 'Frontend tag';
+$lang['help_tag_intro'] = 'Insert the MAS Statistics tag into a page or the main template.';
+$lang['help_tag_tracking'] = 'Tracking-only (recommended on every layout). The tag must execute on each page even when you do not want visible output.';
+$lang['help_permissions_heading'] = 'Permissions';
+$lang['help_perm_view'] = 'View Statistics: open reports and dashboards without changing settings.';
+$lang['help_perm_admin'] = 'Administrate Statistics: settings, limits, filters, templates, GeoIP updates, reset, and export.';
+$lang['help_requirements_heading'] = 'System requirements';
+$lang['help_requirements_cms'] = 'CMS Made Simple';
+$lang['help_requirements_php'] = 'PHP';
+$lang['help_credits_heading'] = 'Credits';
+$lang['help_credits_body'] = 'Original Statistics author';
+$lang['help_credits_fork'] = 'MAS_Statistics 3.0.0 continues that GPL module with coexistence, GeoIP, and extra analytics.';
+$lang['help_how_heading'] = 'The how parameter';
+$lang['help_how_intro'] = 'Default is dont: statistics are updated but nothing is printed. The what parameter alone does not create visible output.';
+$lang['help_how_dont'] = 'No output (default). Tracking still runs if the tag executes.';
+$lang['help_how_text'] = 'Print the value as plain text (numbers, dates, or HTML from toppages).';
+$lang['help_how_gfx'] = 'Digit-style graphical counter when enabled under Visuals (digidisplayer).';
+$lang['help_how_widget'] = 'Themed HTML block. Use style, label, theme, animate, and max as needed. Load statistics-widgets.css once per page (the tag does this).';
+$lang['help_what_heading'] = 'The what parameter';
+$lang['help_what_intro'] = 'Selects which statistic is displayed when how is text, gfx, or widget.';
+$lang['help_what_day'] = 'Hits so far today';
+$lang['help_what_week'] = 'Hits so far this week';
+$lang['help_what_month'] = 'Hits so far this month';
+$lang['help_what_total'] = 'Total unique hits on this site';
+$lang['help_what_pageviews'] = 'Total page views on this site';
+$lang['help_what_thispageviews'] = 'Page views of the current page (by alias)';
+$lang['help_what_thisurlviews'] = 'Page views of the current precise URL, including module parameters';
+$lang['help_what_online'] = 'Currently online visitors (online time limit in Limits)';
+$lang['help_what_active'] = 'Currently active visitors (activity time limit)';
+$lang['help_what_toppages'] = 'Top pages with the most hits. Count defaults to 5 and can be set with howmany.';
+$lang['help_what_lastreset'] = 'Date and time of the last statistics reset';
+$lang['help_what_visitorip'] = 'IP address of the current visitor (subject to IP handling settings)';
+$lang['help_what_visitorcountry'] = 'Country of the current visitor';
+$lang['help_what_visitorcountrycode'] = 'Two-letter country code of the current visitor';
+$lang['help_howmany_body'] = 'howmany sets how many rows toppages returns. It is ignored for other what values.';
+$lang['help_widget_heading'] = 'Widget parameters';
+$lang['help_widget_intro'] = 'Use how="widget" with a style preset. donut uses a CSS ring, not SVG, so content filters that strip SVG still show the widget.';
+$lang['help_widget_tips'] = 'badge and pill are compact highlights. card is a panel. statrow is label plus value. hbar and progress are bars. toplist with what="toppages" lists popular pages. Use theme="dark" on dark backgrounds.';
+$lang['help_examples_heading'] = 'Examples';
+$lang['help_config_admin_heading'] = 'Admin';
+$lang['help_config_admin_1'] = 'Choose the admin menu section under Settings if needed. Default is Extensions.';
+$lang['help_config_admin_2'] = 'Grant View Statistics and Administrate Statistics to the correct admin groups under Users and Groups.';
+$lang['help_config_admin_3'] = 'Use Limits, Filters, Visuals, Templates, and Settings inside the module admin. Preferences stay in the CMSMS module preference store.';
+$lang['help_geoip_heading'] = 'Supported databases';
+$lang['help_geoip_body'] = 'Country detection can use hostname TLD, or GeoIP when a local database is installed. City analytics needs a city-capable database.';
+$lang['help_geoip_geolite2'] = 'MaxMind GeoLite2 City or Country MMDB';
+$lang['help_geoip_dbip'] = 'DB-IP City Lite or Country Lite MMDB';
+$lang['help_geoip_legacy'] = 'Legacy GeoIP.dat or GeoLiteCity.dat already on disk';
+$lang['help_geoip_place'] = 'Place the database file under the module geoip/ folder. The admin Settings tab shows which file is active.';
+$lang['help_geoip_noredist'] = 'Do not redistribute MaxMind or DB-IP databases with this module. Packages never include .mmdb or .dat files.';
+$lang['help_geoip_attr_heading'] = 'Attribution';
+$lang['help_geoip_attr_maxmind'] = 'This product includes GeoLite2 data created by MaxMind, available from';
+$lang['help_geoip_attr_dbip'] = 'When a DB-IP Lite database is used, include attribution from';
+$lang['help_geoip_download_heading'] = 'Optional MaxMind download';
+$lang['help_geoip_download_body'] = 'Optional MaxMind downloads read MAS_STATISTICS_MAXMIND_ACCOUNT_ID and MAS_STATISTICS_MAXMIND_LICENSE_KEY from site config.php only. Keys are never shown in Help or About.';
+$lang['help_geoip_stale_heading'] = 'Stale database banner';
+$lang['help_geoip_stale_body'] = 'If the active database posted or build date is older than one year, admin pages show a stale-database notice. Update the file, then confirm the banner is gone.';
+$lang['help_analytics_intro'] = 'Open MAS Statistics in the admin to use these reports. Classic charts remain available beside the newer tabs.';
+$lang['help_analytics_classic_heading'] = 'Classic views';
+$lang['help_analytics_classic_body'] = 'Summary, days, weekdays, time of day, weeks, months, years, browsers, smartphones, OS, countries, host TLD, pages, referrers, search engines, robots, visitors, and screen resolutions when JavaScript detection is on.';
+$lang['help_analytics_new_heading'] = 'Analytics tabs';
+$lang['help_analytics_bounce'] = 'Bounce rates by page, source, and trend.';
+$lang['help_analytics_mobile'] = 'Mobile versus desktop, OS versions, and device breakdown.';
+$lang['help_analytics_journey'] = 'How visitors move through the site and common page flows.';
+$lang['help_analytics_keywords'] = 'Search keywords with landing-page correlation.';
+$lang['help_analytics_entryexit'] = 'First and last pages in a visit.';
+$lang['help_analytics_realtime'] = 'Live online visitors, locations, and activity.';
+$lang['help_analytics_daterange'] = 'Date-range summary from dated day counters.';
+$lang['help_analytics_csv'] = 'Export statistics to CSV for external analysis.';
+$lang['help_analytics_city_news'] = 'City analytics appears when a city database is loaded. News analytics covers News article, index, and tag URLs when Count URL access is enabled.';
+$lang['help_ts_track_heading'] = 'No hits recorded';
+$lang['help_ts_track_1'] = 'Confirm {MAS_Statistics} is on the layout that renders the page, not only on a unused template.';
+$lang['help_ts_track_2'] = 'Ignore-admin, ignore-IP, and robot filters can hide expected visits. Review Limits and Filters.';
+$lang['help_ts_track_3'] = 'Clear CMSMS cache after template changes, then load a frontend page as a non-admin visitor.';
+$lang['help_ts_geoip_heading'] = 'Country or city is empty';
+$lang['help_ts_geoip_1'] = 'Set country detection to GeoIP and confirm a readable database is under geoip/.';
+$lang['help_ts_geoip_2'] = 'If the stale-database banner is shown, replace the MMDB or .dat file with a current copy.';
+$lang['help_ts_admin_heading'] = 'Admin';
+$lang['help_ts_1'] = 'Clear CMSMS template and cache after changing MAS_Statistics settings, templates, or lang files.';
+$lang['help_ts_2'] = 'Check the admin audit log and PHP error log if reports, GeoIP updates, or exports fail.';
+$lang['help_ts_3'] = 'Confirm module files stay readable by the site PHP user and that geoip/ can store a database file.';
+$lang['help_ts_support_heading'] = 'Support';
+$lang['help_ts_support_body'] = 'For original Statistics questions contact the original author at';
+$lang['about_tab_module'] = 'Module';
+$lang['about_tab_compat'] = 'Compatibility';
+$lang['about_tab_summary'] = 'Summary';
+$lang['about_tab_changelog'] = 'Change log';
+$lang['about_label_name'] = 'Name';
+$lang['about_label_version'] = 'Version';
+$lang['about_label_author'] = 'Author';
+$lang['about_label_email'] = 'Email';
+$lang['about_label_url'] = 'Website';
+$lang['about_label_license'] = 'License';
+$lang['about_license_value'] = 'GPL v2 or later';
+$lang['about_min_cms'] = 'Minimum CMS Made Simple';
+$lang['about_min_php'] = 'Minimum PHP';
+$lang['about_php_range_label'] = 'Supported PHP';
+$lang['about_php_live_label'] = 'This server is running PHP';
+$lang['about_dependencies_heading'] = 'Module dependencies';
+$lang['about_dependencies_none'] = 'No module dependencies declared.';
+$lang['about_cmsmsext_optional'] = 'CMSMSExt is optional. Help and About work without it. CGExtensions is not required.';
+$lang['about_cmsmsext_present'] = 'CMSMSExt is installed on this site.';
+$lang['about_module_history'] = 'Fork of the CMS Made Simple Statistics module. Original author credit remains Morten Poulsen. Frontend tag is {MAS_Statistics}.';
+$lang['about_summary_body'] = 'Visitor statistics with GeoIP, bounce, mobile, journey, keyword pages, entry/exit, realtime, date range, and CSV export.';
+$lang['about_features_heading'] = 'Key features';
+$lang['about_feature_tag'] = 'Frontend tracking tag {MAS_Statistics} with text, gfx, and widget output';
+$lang['about_feature_geoip'] = 'MaxMind GeoLite2, DB-IP Lite, and legacy .dat GeoIP, with a stale one-year banner';
+$lang['about_feature_analytics'] = 'Bounce, Mobile, Journey, Keyword pages, Entry/Exit, Realtime, and date range';
+$lang['about_feature_export'] = 'CSV export of statistics reports';
+$lang['about_feature_history'] = 'Reuses cms_module_stat_* tables so existing visit history is kept';
+$lang['changelog'] = 'See changelog.inc for version history.';
 
 $lang['donationstab']="Donations";
 $lang['hidedonationssubmit']="Hide donations tab";
@@ -1003,3 +1053,8 @@ $lang['stat_robot_rebucket_failed'] = 'Robot reclassification failed.';
 $lang['stat_robot_rebucket_execute'] = 'Reclassify robots from logs';
 $lang['stat_robot_rebucket_confirm_js'] = 'Reclassify legacy crawl/search robot counts using access logs?';
 $lang['stat_robot_rebucket_audit_done'] = 'Robot rebucket from logs completed';
+
+// Ensure shared MAS Help/About keys merge even if another MAS module loaded defaults first this request.
+if (isset($lang) && is_array($lang) && function_exists('mas_merge_lang_defaults_into')) {
+    mas_merge_lang_defaults_into($lang);
+}
