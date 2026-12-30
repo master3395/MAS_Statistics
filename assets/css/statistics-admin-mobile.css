@@ -5,7 +5,7 @@
   box-sizing: border-box;
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: auto;
 }
 
 .statistics-admin-wrap #page_tabs {
@@ -90,15 +90,30 @@
   max-width: 100%;
 }
 
-.statistics-admin-wrap table.stat-icon-table {
-  width: 100%;
+.statistics-admin-wrap table.stat-icon-table,
+.statistics-admin-wrap table.pagetable.stat-icon-table {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  table-layout: fixed;
   border: 0;
 }
 
-.statistics-admin-wrap table.stat-icon-table td {
-  width: 100%;
+.statistics-admin-wrap table.stat-icon-table td,
+.statistics-admin-wrap table.pagetable.stat-icon-table td {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
   padding: 0;
   border: 0;
+  white-space: normal;
+}
+
+.statistics-admin-wrap .stat-icon-grids,
+.statistics-admin-wrap .stat-icon-grid {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0;
 }
 
 /* Data views: classic 3-column layout on desktop (title | table | icon) */

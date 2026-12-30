@@ -12,6 +12,8 @@
     <li>Free GeoIP stack: MaxMind GeoLite2 City/Country MMDB, optional DB-IP Lite MMDB, and legacy GeoIP.dat. Stale-database banner when the posted/build date is older than one year. Databases are never packaged.</li>
     <li>Shipped Bounce, Mobile, Journey, Keyword pages, Entry/Exit, Realtime, date-range summary, and CSV export.</li>
     <li>Admin CSS overrides theme <code>max-width</code> so titles and tables stay readable on phone, tablet, desktop, and a narrow admin column.</li>
+    <li>Admin icon grid wraps inside the content column so Bounce, Mobile, Journey, Keyword pages, Entry/Exit, Realtime, and Resolutions stay reachable.</li>
+    <li>Visitor Journey samples recent multi-page visits instead of the oldest one-page track rows.</li>
     <li>Search keywords use <code>mb_convert_encoding</code> instead of deprecated <code>utf8_encode()</code>.</li>
     <li>Install/upgrade no longer hardcode a host Unix user for <code>chown</code>.</li>
   </ul>
