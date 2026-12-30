@@ -2,17 +2,33 @@
 /**
  * Report CMS pages and whether their layout inherits {MAS_Statistics} or {Statistics}.
  *
- * Run from the CMSMS root:
- *   php admin/audit-statistics-coverage.php
+ * Run from the CMSMS root, or from the module admin folder:
+ *   php modules/MAS_Statistics/admin/audit-statistics-coverage.php
  */
 define('CMS_INSTALL', true);
 
-$bootstrap = dirname(__DIR__) . '/lib/include.php';
-if (!is_file($bootstrap)) {
-    $bootstrap = __DIR__ . '/../lib/include.php';
+$bootstrap = '';
+$cmsRoot = '';
+$dir = __DIR__;
+for ($i = 0; $i < 8; $i++) {
+    $libInclude = $dir . DIRECTORY_SEPARATOR . 'lib' . DIRECTORY_SEPARATOR . 'include.php';
+    if (is_file($libInclude)) {
+        $cmsRoot = $dir;
+        $bootstrap = $libInclude;
+        break;
+    }
+    $parent = dirname($dir);
+    if ($parent === $dir) {
+        break;
+    }
+    $dir = $parent;
 }
-if (!is_file($bootstrap)) {
+if ($bootstrap === '' || !is_file($bootstrap) || $cmsRoot === '') {
     fwrite(STDERR, "CMS Made Simple bootstrap not found\n");
+    exit(1);
+}
+if (!@chdir($cmsRoot)) {
+    fwrite(STDERR, "Cannot enter CMS Made Simple root\n");
     exit(1);
 }
 require_once $bootstrap;

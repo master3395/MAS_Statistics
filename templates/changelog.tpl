@@ -17,6 +17,7 @@
     <li>Search keywords use <code>mb_convert_encoding</code> instead of deprecated <code>utf8_encode()</code>.</li>
     <li>Install/upgrade no longer hardcode a host Unix user for <code>chown</code>.</li>
     <li>Module Manager Help and About use the same tabbed layout as other MAS modules (General, Configuration, GeoIP, Analytics, Troubleshooting; Module, Compatibility, Summary, Change log).</li>
+    <li>Coverage audit finds the CMSMS bootstrap from the module admin folder and still reads CMSMS 2.2 layout templates.</li>
   </ul>
 </li>
 <li style="margin-bottom: 20px;">
