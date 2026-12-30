@@ -12,6 +12,7 @@ if (!defined('CMS_VERSION')) {
     exit('Direct access not allowed');
 }
 
+if (!class_exists('StatisticsVisitorJourney', false)) {
 class StatisticsVisitorJourney
 {
     private $parent;
@@ -267,4 +268,4 @@ class StatisticsVisitorJourney
         return $distribution;
     }
 }
-
+} // MAS coexistence guard

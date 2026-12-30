@@ -1,4 +1,5 @@
 <?php
+if (!class_exists('statistics_utils', false)) {
 class statistics_utils
 {
   static private $_initialized = FALSE;
@@ -35,4 +36,4 @@ class statistics_utils
   }
   
 }
-?>
+} // MAS coexistence guard

@@ -25,6 +25,7 @@ use GeoIp2\Database\Reader;
  * GeoIP2 Wrapper Class
  * Provides legacy-compatible functions for the Statistics module
  */
+if (!class_exists('GeoIP2Wrapper', false)) {
 class GeoIP2Wrapper
 {
     private static $cityReader = null;
@@ -269,4 +270,4 @@ $GEOIP_COUNTRY_CODES = array(
     "WF", "WS", "YE", "YT", "RS", "ZA", "ZM", "ME", "ZW", "A1", "A2", "O1", "AX",
     "GG", "IM", "JE", "BL", "MF", "BQ", "SS"
 );
-
+} // MAS coexistence guard

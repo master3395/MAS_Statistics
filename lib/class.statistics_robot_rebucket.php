@@ -3,6 +3,7 @@
 /**
  * Re-split legacy vague robot buckets (crawl, search) using access-log UA replay.
  */
+if (!class_exists('StatisticsRobotRebucket', false)) {
 class StatisticsRobotRebucket
 {
   const VAGUE_KEYS = array('crawl', 'search');
@@ -315,3 +316,4 @@ class StatisticsRobotRebucket
     return $file;
   }
 }
+} // MAS coexistence guard

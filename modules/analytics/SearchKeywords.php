@@ -12,6 +12,7 @@ if (!defined('CMS_VERSION')) {
     exit('Direct access not allowed');
 }
 
+if (!class_exists('StatisticsSearchKeywords', false)) {
 class StatisticsSearchKeywords
 {
     private $parent;
@@ -260,4 +261,4 @@ class StatisticsSearchKeywords
         return $hourly;
     }
 }
-
+} // MAS coexistence guard

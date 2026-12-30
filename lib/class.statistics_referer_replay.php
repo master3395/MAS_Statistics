@@ -9,6 +9,7 @@ require_once dirname(__FILE__) . '/class.statistics_search_referrer.php';
 /**
  * Import referer counts from access logs (merge with existing DB rows).
  */
+if (!class_exists('StatisticsRefererReplay', false)) {
 class StatisticsRefererReplay
 {
     const COUNTER_NAME = 'count_referer';
@@ -259,3 +260,4 @@ class StatisticsRefererReplay
         }
     }
 }
+} // MAS coexistence guard

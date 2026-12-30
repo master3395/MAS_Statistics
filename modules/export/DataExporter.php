@@ -8,6 +8,7 @@ if (!defined('CMS_VERSION')) {
     exit;
 }
 
+if (!class_exists('StatisticsDataExporter', false)) {
 class StatisticsDataExporter {
     private $mod;
     private $db;
@@ -204,4 +205,4 @@ class StatisticsDataExporter {
     }
 }
 
-?>
+} // MAS coexistence guard

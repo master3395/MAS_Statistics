@@ -6,6 +6,7 @@ if (!defined('CMS_VERSION')) {
 /**
  * Parse HTTP Referer for search engines vs normal referrers.
  */
+if (!class_exists('StatisticsSearchReferrer', false)) {
 class StatisticsSearchReferrer
 {
     /**
@@ -223,3 +224,4 @@ class StatisticsSearchReferrer
         return substr($label, 0, 255);
     }
 }
+} // MAS coexistence guard

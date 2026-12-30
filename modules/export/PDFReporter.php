@@ -12,6 +12,7 @@ if (!defined('CMS_VERSION')) {
     exit('Direct access not allowed');
 }
 
+if (!class_exists('StatisticsPDFReporter', false)) {
 class StatisticsPDFReporter
 {
     private $parent;
@@ -469,4 +470,4 @@ class StatisticsPDFReporter
         return $this->generateReportHTML($data);
     }
 }
-
+} // MAS coexistence guard

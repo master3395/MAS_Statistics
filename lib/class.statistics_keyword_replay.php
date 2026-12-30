@@ -6,6 +6,7 @@ if (!defined('CMS_VERSION')) {
 /**
  * Rebuild search keyword (and engine) counters from access logs using StatisticsSearchReferrer.
  */
+if (!class_exists('StatisticsKeywordReplay', false)) {
 class StatisticsKeywordReplay
 {
     const COUNTER_KEYWORDS = 'count_search_keywords';
@@ -355,3 +356,4 @@ class StatisticsKeywordReplay
         return array('updated' => $updated, 'inserted' => $inserted);
     }
 }
+} // MAS coexistence guard

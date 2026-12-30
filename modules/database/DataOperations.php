@@ -12,6 +12,7 @@ if (!defined('CMS_VERSION')) {
     exit('Direct access not allowed');
 }
 
+if (!class_exists('StatisticsDataOperations', false)) {
 class StatisticsDataOperations
 {
     private $parent;
@@ -155,4 +156,4 @@ class StatisticsDataOperations
         return $result;
     }
 }
-
+} // MAS coexistence guard

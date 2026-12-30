@@ -12,6 +12,7 @@ if (!defined('CMS_VERSION')) {
     exit('Direct access not allowed');
 }
 
+if (!class_exists('StatisticsCityAnalytics', false)) {
 class StatisticsCityAnalytics
 {
     private $parent;
@@ -188,4 +189,4 @@ class StatisticsCityAnalytics
         return $countries;
     }
 }
-
+} // MAS coexistence guard

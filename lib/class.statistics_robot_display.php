@@ -3,6 +3,7 @@
 /**
  * Friendly labels for robot counter keys in admin charts.
  */
+if (!class_exists('StatisticsRobotDisplay', false)) {
 class StatisticsRobotDisplay
 {
   /**
@@ -53,3 +54,4 @@ class StatisticsRobotDisplay
     return ucwords($pretty);
   }
 }
+} // MAS coexistence guard

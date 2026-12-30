@@ -12,6 +12,7 @@ if (!defined('CMS_VERSION')) {
     exit('Direct access not allowed');
 }
 
+if (!class_exists('StatisticsCountryDetection', false)) {
 class StatisticsCountryDetection
 {
     private $parent;
@@ -117,4 +118,4 @@ class StatisticsCountryDetection
         return $this->parent->Lang("country_" . $countryCode);
     }
 }
-
+} // MAS coexistence guard

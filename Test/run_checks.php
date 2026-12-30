@@ -69,6 +69,8 @@ try {
     mas_check(strpos($install, 'newst3922') === false, 'install has no hardcoded host user');
     $uninstall = file_get_contents($root . '/method.uninstall.php');
     mas_check(strpos($uninstall, 'legacyStatisticsInstalled') !== false, 'uninstall keeps shared tables when Statistics exists');
+    $schema = file_get_contents($root . '/lib/class.mas_statistics_schema.php');
+    mas_check(strpos($schema, 'Statistics_mapi_pref_') !== false, 'pref copy uses CMSMS mapi_pref names');
 
     foreach (mas_php_files($root) as $file) {
         $src = file_get_contents($file);

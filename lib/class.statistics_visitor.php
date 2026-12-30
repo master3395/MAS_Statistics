@@ -6,6 +6,7 @@ if (!defined('CMS_VERSION')) {
 /**
  * Visitor row helpers (IP storage limits, IPv6-safe anonymization).
  */
+if (!class_exists('StatisticsVisitor', false)) {
 class StatisticsVisitor
 {
     /** DB column width after upgrade (legacy installs used C(32)). */
@@ -66,3 +67,4 @@ class StatisticsVisitor
         return self::fitRemoteAddrForDb($remoteaddr);
     }
 }
+} // MAS coexistence guard

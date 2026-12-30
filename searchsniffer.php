@@ -21,6 +21,7 @@
 *
 ***************************************************************************/
 
+if (!class_exists('SearchSniffer', false)) {
 class SearchSniffer {
     /**
     * Holds the referer string
@@ -131,4 +132,4 @@ class SearchSniffer {
 
 
 
-?>
+} // MAS coexistence guard

@@ -12,6 +12,7 @@ if (!defined('CMS_VERSION')) {
     exit('Direct access not allowed');
 }
 
+if (!class_exists('StatisticsModuleLoader', false)) {
 class StatisticsModuleLoader
 {
     private static $loaded = array();
@@ -81,4 +82,4 @@ class StatisticsModuleLoader
         return $loaded;
     }
 }
-
+} // MAS coexistence guard

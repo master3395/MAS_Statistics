@@ -12,6 +12,7 @@ if (!defined('CMS_VERSION')) {
     exit('Direct access not allowed');
 }
 
+if (!class_exists('StatisticsDateRangeFilter', false)) {
 class StatisticsDateRangeFilter
 {
     private $parent;
@@ -297,4 +298,4 @@ class StatisticsDateRangeFilter
         return $breakdown;
     }
 }
-
+} // MAS coexistence guard

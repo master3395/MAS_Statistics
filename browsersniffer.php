@@ -1,5 +1,6 @@
 <?php
 require_once dirname(__FILE__) . '/lib/class.statistics_useragent.php';
+if (!class_exists('BrowserSniffer', false)) {
 class BrowserSniffer {
   var $useragent = "";
   var $robot = "";
@@ -467,19 +468,16 @@ class BrowserSniffer {
       $this->smartphone = "Realme";
       return true;
     }
-    
     // Nokia
     if (preg_match("/Nokia/i", $this->useragent) || preg_match("/TA-/i", $this->useragent)) {
       $this->smartphone = "Nokia";
       return true;
     }
-    
     // Sony Xperia
     if (preg_match("/Xperia/i", $this->useragent) || preg_match("/Sony/i", $this->useragent)) {
       $this->smartphone = "Sony Xperia";
       return true;
     }
-    
     // Motorola
     if (preg_match("/Motorola/i", $this->useragent) || preg_match("/Moto/i", $this->useragent) || preg_match("/XT\d+/i", $this->useragent)) {
       $this->smartphone = "Motorola";
@@ -493,7 +491,7 @@ class BrowserSniffer {
         return true;
       }
     }
-    
     return false;
   }
 }
+} // MAS coexistence guard

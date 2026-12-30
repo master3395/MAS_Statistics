@@ -12,6 +12,7 @@ if (!defined('CMS_VERSION')) {
     exit('Direct access not allowed');
 }
 
+if (!class_exists('StatisticsMobileAnalytics', false)) {
 class StatisticsMobileAnalytics
 {
     private $parent;
@@ -232,4 +233,4 @@ class StatisticsMobileAnalytics
         }
     }
 }
-
+} // MAS coexistence guard
