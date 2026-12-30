@@ -1,0 +1,39 @@
+# Exclude GeoIP database files (users must download these themselves)
+# MaxMind license prohibits redistribution
+
+# GeoIP2 database (approximately 60-70MB)
+geoip/GeoLite2-City.mmdb
+geoip/*.mmdb
+# Side-by-side backups from manual updates (each is full size; never commit)
+geoip/*-old.mmdb
+geoip/*.mmdb.bak
+geoip/*.mmdb.backup
+
+# Old legacy GeoIP databases (if any remain)
+geoip/*.dat
+
+# Backup and temporary files
+*.backup
+*.bak
+*.tmp
+*.old
+*-OLD*
+*-BACKUP*
+*-FINAL*
+*-WITH-TRAITS*
+*-WITHOUT-TRAITS*
+
+# Development files
+*.swp
+*~
+.DS_Store
+
+# Logs
+logs/*.log
+tmp/*.log
+
+# Test output, local backups, and release staging
+Test/output/
+Test/*.log
+backups/
+

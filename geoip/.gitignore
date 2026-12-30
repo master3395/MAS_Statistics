@@ -1,0 +1,14 @@
+# Exclude GeoIP database files from version control and XML export
+# Users must download GeoLite2-City.mmdb themselves (MaxMind license)
+
+# GeoIP2 database file (approximately 60-70MB)
+GeoLite2-City.mmdb
+*.mmdb
+# Full-size duplicates from in-place updates
+*-old.mmdb
+*.mmdb.bak
+*.mmdb.backup
+
+# Old legacy database files
+*.dat
+

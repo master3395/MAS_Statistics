@@ -1,0 +1,302 @@
+/**
+ * Statistics module admin: responsive layout without crushing desktop tables.
+ */
+.statistics-admin-wrap {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+}
+
+.statistics-admin-wrap #page_tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+  margin-top: 12px;
+  gap: 2px;
+}
+
+.statistics-admin-wrap #page_tabs div {
+  float: none;
+  flex: 0 0 auto;
+  max-width: 100%;
+  white-space: nowrap;
+  text-align: center;
+  padding: 8px 10px;
+  font-size: 13px;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.statistics-admin-wrap #page_content {
+  max-width: 100%;
+  padding: 12px 8px;
+}
+
+/* Icon navigation */
+.statistics-admin-wrap .stat-icon-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 10px 14px;
+  width: 100%;
+  padding: 4px 0 12px;
+}
+
+/* Icon navigation: two rows (time/browser, then OS/geo/pages/…) */
+.statistics-admin-wrap .stat-icon-grids {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+  max-width: 100%;
+  padding: 4px 0 12px;
+  box-sizing: border-box;
+}
+
+.statistics-admin-wrap .stat-icon-grid-row1,
+.statistics-admin-wrap .stat-icon-grid-row2 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 10px 14px;
+  width: 100%;
+  max-width: 100%;
+}
+
+
+
+.statistics-admin-wrap .stat-icon-grid .stat-icon-item {
+  float: none;
+  margin: 0;
+  flex: 0 1 88px;
+  width: 88px;
+  max-width: 120px;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.25;
+}
+
+.statistics-admin-wrap .stat-icon-grid .stat-icon-item img {
+  width: 48px;
+  height: 48px;
+  max-width: 100%;
+}
+
+.statistics-admin-wrap table.stat-icon-table {
+  width: 100%;
+  border: 0;
+}
+
+.statistics-admin-wrap table.stat-icon-table td {
+  width: 100%;
+  padding: 0;
+  border: 0;
+}
+
+/* Data views: classic 3-column layout on desktop (title | table | icon) */
+.statistics-admin-wrap table.stat-layout-table {
+  width: auto;
+  max-width: 100%;
+  border: 0;
+  table-layout: auto;
+}
+
+.statistics-admin-wrap table.pagetable td,
+.statistics-admin-wrap table.pagetable th,
+.statistics-admin-wrap table.stat-layout-table td,
+.statistics-admin-wrap table.stat-layout-table th {
+  max-width: none !important;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.statistics-admin-wrap table.stat-layout-table td.stat-layout-title {
+  width: 160px;
+  min-width: 140px;
+  max-width: none !important;
+  vertical-align: top;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.statistics-admin-wrap table.stat-layout-table td.stat-layout-data {
+  width: auto;
+  min-width: 320px;
+  vertical-align: top;
+}
+
+.statistics-admin-wrap table.stat-layout-table td.stat-layout-icon {
+  width: 100px;
+  min-width: 80px;
+  vertical-align: top;
+  text-align: center;
+}
+
+.statistics-admin-wrap table.stat-layout-table td.stat-layout-icon img {
+  float: none;
+  max-width: 80px;
+  height: auto;
+}
+
+.statistics-admin-wrap .stat-table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+}
+
+.statistics-admin-wrap table.stat-data-table {
+  width: 600px;
+  max-width: none;
+  min-width: 480px;
+  table-layout: auto;
+}
+
+.statistics-admin-wrap table.stat-data-table th {
+  white-space: nowrap;
+}
+
+.statistics-admin-wrap table.stat-data-table td {
+  white-space: nowrap;
+  word-break: normal;
+  max-width: none !important;
+}
+
+.mas-stat-banner {
+  margin: 10px 0 14px;
+  padding: 10px 12px;
+  border-radius: 4px;
+  line-height: 1.45;
+}
+
+.mas-stat-banner-warn {
+  background: #fff3cd;
+  border: 1px solid #ffe08a;
+  color: #664d03;
+}
+
+.mas-stat-range,
+.mas-stat-geoip-panel {
+  margin: 12px 0 18px;
+  max-width: 100%;
+}
+
+.mas-stat-range label,
+.mas-stat-geoip-panel p,
+.mas-stat-geoip-panel form {
+  display: inline-block;
+  margin: 4px 8px 4px 0;
+  max-width: 100%;
+}
+
+.mas-stat-range input[type="date"],
+.mas-stat-range select,
+.mas-stat-geoip-panel input[type="file"] {
+  max-width: 100%;
+}
+
+/* Settings-style forms */
+.statistics-admin-wrap table.stat-admin-panel {
+  width: 100%;
+  max-width: 800px;
+}
+
+.statistics-admin-wrap .statistics-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  max-width: 100%;
+}
+
+.statistics-admin-wrap .stat-chart-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 16px 0;
+  text-align: center;
+}
+
+.statistics-admin-wrap .export-import-container {
+  max-width: 100%;
+}
+
+/* Narrow admin column (sidebar open) or phones */
+@media (max-width: 900px) {
+  .statistics-admin-wrap #page_tabs div {
+    white-space: normal;
+    font-size: 12px;
+    padding: 7px 8px;
+  }
+
+  .statistics-admin-wrap table.stat-layout-table,
+  .statistics-admin-wrap table.stat-layout-table tbody,
+  .statistics-admin-wrap table.stat-layout-table tr {
+    display: block;
+    width: 100%;
+  }
+
+  .statistics-admin-wrap table.stat-layout-table td.stat-layout-title,
+  .statistics-admin-wrap table.stat-layout-table td.stat-layout-data,
+  .statistics-admin-wrap table.stat-layout-table td.stat-layout-icon {
+    display: block;
+    width: 100% !important;
+    min-width: 0;
+    max-width: none !important;
+    text-align: left;
+  }
+
+  .statistics-admin-wrap table.stat-layout-table td.stat-layout-icon {
+    text-align: center;
+    margin-top: 12px;
+  }
+
+  .statistics-admin-wrap table.stat-data-table {
+    width: 100%;
+    min-width: 320px;
+  }
+
+  .statistics-admin-wrap table.stat-admin-panel,
+  .statistics-admin-wrap table.stat-admin-panel tbody,
+  .statistics-admin-wrap table.stat-admin-panel tr {
+    display: block;
+    width: 100%;
+  }
+
+  .statistics-admin-wrap table.stat-admin-panel td {
+    display: block;
+    width: 100%;
+  }
+
+  .statistics-admin-wrap div.pageoverflow .pagetext,
+  .statistics-admin-wrap div.pageoverflow .pageinput {
+    float: none;
+    width: 100%;
+    display: block;
+  }
+
+  .statistics-admin-wrap img[style*="float:right"] {
+    float: none !important;
+    display: block;
+    margin: 0 auto 12px;
+    max-width: 64px;
+  }
+}
+
+@media (max-width: 480px) {
+  .statistics-admin-wrap .stat-icon-grid .stat-icon-item {
+    flex: 0 1 72px;
+    width: 72px;
+  }
+
+  .statistics-admin-wrap table.stat-data-table {
+    min-width: 280px;
+  }
+}

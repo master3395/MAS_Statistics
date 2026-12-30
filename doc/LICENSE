@@ -1,0 +1,19 @@
+Statistics module for CMS Made Simple
+
+Original work Copyright (c) Morten Poulsen and contributors.
+
+This program is free software; you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation; either version 2 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License along
+with this program; if not, see https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+
+GeoLite2 data (GeoLite2-City.mmdb) is Copyright MaxMind, Inc.; use is
+subject to the MaxMind GeoLite2 End User License Agreement.

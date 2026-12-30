@@ -1,0 +1,62 @@
+================================================================================
+  IMPORTANT: GeoLite2-City.mmdb and XML Export
+================================================================================
+
+CRITICAL INFORMATION FOR MODULE DISTRIBUTION
+--------------------------------------------
+
+The GeoLite2-City.mmdb file should NOT be included in XML module exports.
+
+REASONS:
+1. MaxMind License Restrictions
+   - GeoLite2 database cannot be redistributed
+   - Users must download it directly from MaxMind
+   - Requires free MaxMind account to download
+
+2. File Size
+   - Database file is approximately 60-70 MB
+   - Would make XML export extremely large
+   - Not practical for module distribution
+
+3. Updates
+   - MaxMind updates database weekly
+   - Bundled version would quickly become outdated
+   - Users should download latest version directly
+
+WHAT TO INCLUDE IN XML EXPORT:
+-------------------------------
+✓ geoip2-wrapper.php (wrapper code)
+✓ .htaccess (security protection)
+✓ .gitignore (version control exclusions)
+✓ index.html (security)
+✓ README-DOWNLOAD-GEOLITE2.txt (user instructions)
+
+WHAT TO EXCLUDE FROM XML EXPORT:
+---------------------------------
+✗ GeoLite2-City.mmdb (61MB database file)
+✗ *.dat files (old legacy databases)
+✗ Any downloaded database files
+
+IMPLEMENTATION:
+---------------
+The .gitignore file in this directory ensures that:
+- GeoLite2-City.mmdb is excluded from version control
+- CMSMS XML export should respect .gitignore patterns
+- Users must download the database file themselves
+
+USER INSTALLATION STEPS:
+-------------------------
+After installing the Statistics module via XML:
+
+1. User creates FREE MaxMind account
+2. User downloads GeoLite2-City.mmdb from MaxMind
+3. User uploads file to: modules/MAS_Statistics/geoip/
+4. File must be named exactly: GeoLite2-City.mmdb
+5. Module automatically detects and uses the database
+
+See README-DOWNLOAD-GEOLITE2.txt for detailed user instructions.
+
+================================================================================
+
+
+Note (06/09/2026): GeoLite2-City.mmdb in this folder is the canonical shared City DB for Infoskjerm as well.

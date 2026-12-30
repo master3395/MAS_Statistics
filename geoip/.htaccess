@@ -1,0 +1,21 @@
+# Block access to GeoIP database files
+<FilesMatch "\.(dat|mmdb)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Block access to PHP include files
+<FilesMatch "\.(inc|php)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Allow only from localhost (for debugging if needed)
+# Uncomment the lines below to allow localhost access
+# <FilesMatch "\.(dat|mmdb|inc|php)$">
+#     Order Deny,Allow
+#     Deny from all
+#     Allow from 127.0.0.1
+#     Allow from ::1
+# </FilesMatch>
+

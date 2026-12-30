@@ -1,0 +1,259 @@
+/* Scoped frontend widgets for Statistics module; prefix .stmod-fe */
+.stmod-fe {
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  margin: 0.35rem 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .stmod-fe {
+    font-size: 0.9rem;
+  }
+  .stmod-fe-donut-value {
+    font-size: 1.2rem;
+  }
+}
+
+.stmod-fe-theme-light {
+  color: #1a1a1a;
+}
+
+.stmod-fe-theme-dark {
+  color: #f0f0f0;
+}
+
+.stmod-fe-label,
+.stmod-fe-card-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  opacity: 0.85;
+  margin-bottom: 0.25rem;
+}
+
+.stmod-fe-badge .stmod-fe-label,
+.stmod-fe-pill .stmod-fe-label,
+.stmod-fe-statrow .stmod-fe-label {
+  display: inline;
+  margin-right: 0.35rem;
+  text-transform: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.stmod-fe-badge,
+.stmod-fe-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+}
+
+.stmod-fe-theme-light.stmod-fe-badge,
+.stmod-fe-theme-light.stmod-fe-pill {
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+}
+
+.stmod-fe-theme-dark.stmod-fe-badge,
+.stmod-fe-theme-dark.stmod-fe-pill {
+  background: #1e293b;
+  border: 1px solid #334155;
+}
+
+.stmod-fe-pill {
+  border-radius: 999px;
+}
+
+.stmod-fe-card {
+  display: inline-block;
+  min-width: 6rem;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.stmod-fe-theme-light.stmod-fe-card {
+  background: linear-gradient(145deg, #ffffff, #f4f6fb);
+  border: 1px solid #e2e8f0;
+}
+
+.stmod-fe-theme-dark.stmod-fe-card {
+  background: linear-gradient(145deg, #0f172a, #1e293b);
+  border: 1px solid #334155;
+}
+
+.stmod-fe-card-value {
+  font-size: 1.65rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.stmod-fe-statrow {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.stmod-fe-statrow .stmod-fe-value {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.stmod-fe-progress {
+  max-width: 22rem;
+}
+
+.stmod-fe-progress-track {
+  height: 8px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: rgba(120, 120, 120, 0.2);
+}
+
+.stmod-fe-theme-dark .stmod-fe-progress-track {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.stmod-fe-progress-fill {
+  height: 100%;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #4f46e5, #7c3aed);
+  transition: width 0.35s ease;
+}
+
+.stmod-fe-progress-meta {
+  margin-top: 0.35rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.stmod-fe-max {
+  opacity: 0.75;
+  font-size: 0.85rem;
+}
+
+.stmod-fe-toplist {
+  padding: 0.5rem 0;
+}
+
+.stmod-fe-toplist .stmod-fe-label {
+  margin-bottom: 0.5rem;
+}
+
+.stmod-fe-plain {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Chart-style widgets: horizontal bar */
+.stmod-fe-hbar {
+  max-width: 22rem;
+}
+
+.stmod-fe-hbar-track {
+  height: 14px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(120, 120, 120, 0.18);
+}
+
+.stmod-fe-theme-dark .stmod-fe-hbar-track {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.stmod-fe-hbar-fill {
+  height: 100%;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #0d9488, #2563eb);
+  transition: width 0.4s ease;
+}
+
+.stmod-fe-hbar-label,
+.stmod-fe-donut-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  opacity: 0.85;
+  margin-bottom: 0.35rem;
+}
+
+.stmod-fe-hbar-meta {
+  margin-top: 0.35rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Donut: CSS conic-gradient ring (no SVG; survives HTML filters that strip svg/math) */
+.stmod-fe-donut {
+  display: inline-block;
+  vertical-align: top;
+  --pct: 0;
+}
+
+.stmod-fe-donut-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.stmod-fe-donut-ring {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  position: relative;
+  background: conic-gradient(
+    #4f46e5 calc(var(--pct, 0) * 1%),
+    rgba(120, 120, 120, 0.22) 0
+  );
+}
+
+.stmod-fe-theme-dark .stmod-fe-donut-ring {
+  background: conic-gradient(
+    #818cf8 calc(var(--pct, 0) * 1%),
+    rgba(255, 255, 255, 0.14) 0
+  );
+}
+
+.stmod-fe-donut-inner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 58px;
+  height: 58px;
+  margin: -29px 0 0 -29px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+.stmod-fe-theme-dark .stmod-fe-donut-inner {
+  background: #0f172a;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.stmod-fe-donut-center {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.stmod-fe-donut-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.stmod-fe-donut-max {
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
