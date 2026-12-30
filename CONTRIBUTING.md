@@ -60,7 +60,14 @@ At minimum:
 
 ```bash
 php -l MAS_Statistics.module.php
+php bin/ci_checks.php
+php bin/package.php
+php bin/verify_package.php
 ```
+
+GitHub Actions runs the same lint, module checks, and package verification on
+pull requests and on pushes to `master`. `Test/` stays a local folder and is
+not required for CI.
 
 Then install or upgrade the module on a CMS Made Simple 2.2 test site and check:
 

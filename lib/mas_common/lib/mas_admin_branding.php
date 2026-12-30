@@ -7,6 +7,7 @@
 if (!defined('MAS_ADMIN_BRANDING_LOADED')) {
     define('MAS_ADMIN_BRANDING_LOADED', true);
 }
+require_once __DIR__ . '/mas_host_ownership.php';
 
 final class Mas_Admin_Branding
 {
@@ -77,8 +78,7 @@ final class Mas_Admin_Branding
         }
         if (is_file($gif)) {
             chmod($gif, 0644);
-            @chown($gif, 'newst3922');
-            @chgrp($gif, 'newst3922');
+            mas_inherit_host_file_ownership($gif, self::modulePath($mod));
             return true;
         }
         return false;
@@ -128,8 +128,7 @@ final class Mas_Admin_Branding
         }
         if (is_file($banner)) {
             chmod($banner, 0644);
-            @chown($banner, 'newst3922');
-            @chgrp($banner, 'newst3922');
+            mas_inherit_host_file_ownership($banner, self::modulePath($mod));
             return true;
         }
         return false;

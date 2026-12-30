@@ -8,6 +8,7 @@
 if (!defined('MAS_FORGE_ASSET_IMAGES_LOADED')) {
     define('MAS_FORGE_ASSET_IMAGES_LOADED', true);
 }
+require_once __DIR__ . '/mas_host_ownership.php';
 
 final class Mas_Forge_AssetImages
 {
@@ -310,9 +311,6 @@ final class Mas_Forge_AssetImages
             return;
         }
         chmod($path, 0644);
-        if (function_exists('posix_getpwuid') && posix_geteuid() === 0) {
-            @chown($path, 'newst3922');
-            @chgrp($path, 'newst3922');
-        }
+        mas_inherit_host_file_ownership($path);
     }
 }
