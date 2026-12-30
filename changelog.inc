@@ -16,6 +16,7 @@
     <li>Visitor Journey samples recent multi-page visits instead of the oldest one-page track rows.</li>
     <li>Search keywords use <code>mb_convert_encoding</code> instead of deprecated <code>utf8_encode()</code>.</li>
     <li>Install/upgrade no longer hardcode a host Unix user for <code>chown</code>.</li>
+    <li>Module Manager Help and About use the same tabbed layout as other MAS modules (General, Configuration, GeoIP, Analytics, Troubleshooting; Module, Compatibility, Summary, Change log).</li>
   </ul>
 </li>
 <li style="margin-bottom: 20px;">
